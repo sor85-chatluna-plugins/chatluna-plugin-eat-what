@@ -28,7 +28,7 @@ it('插件仅保留聊天服务与宿主原生配置，不包含独立WebUI', as
     expect(files).not.toContain('client')
     expect(files).not.toContain('tsconfig.client.json')
     expect(await readdir(join(root, 'src'))).not.toContain('webui.ts')
-    expect(entry).not.toMatch(/registerWebui|chatluna_webui/)
+    expect(entry).not.toMatch(/registerWebui|chatluna[:.]webui/)
     expect(manifest).not.toMatch(/@chatluna\/(?:ui-|server)|"react"|"dist"/)
     expect(entry).toContain('export { Config }')
 })

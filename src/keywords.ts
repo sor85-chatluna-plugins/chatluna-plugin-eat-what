@@ -1,3 +1,4 @@
+import { loggerOf } from '@chatluna/utils'
 import { readFile } from 'node:fs/promises'
 import type { Context } from 'cordis'
 import { h } from '@satorijs/core'
@@ -18,7 +19,7 @@ export function registerKeywords(ctx: Context, config: Config, service: Recommen
             return renderTemplate(kind === 'food' ? config.foodsTemplate : config.drinksTemplate, asset.name, image)
         } catch (error) {
             service.release(kind, userKey, asset.id)
-            ctx.logger.warn('Failed to read recommendation image: %s', error instanceof Error ? error.message : String(error))
+            loggerOf(ctx).warn('Failed to read recommendation image: %s', error instanceof Error ? error.message : String(error))
             return h.text('推荐图片读取失败。')
         }
     }

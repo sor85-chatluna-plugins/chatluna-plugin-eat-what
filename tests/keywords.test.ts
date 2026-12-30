@@ -1,8 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from 'cordis'
+import Fs from '@cordisjs/fs'
+import NodeFs from '@cordisjs/fs-node'
+import { installNamespace } from 'chatluna/namespace'
 import { h, Session as SatoriSession } from '@satorijs/core'
-import Database from '@cordisjs/plugin-database'
-import SqliteDriver from '@cordisjs/plugin-database-sqlite'
+import Database from '@cordisjs/database'
+import SqliteDriver from '@cordisjs/database-sqlite'
 import Permissions from '@chatluna/permission'
 import Koishi from 'koishi'
 import * as plugin from '../src'
@@ -14,8 +17,10 @@ afterEach(async () => {
 })
 
 async function setup(config: Partial<Config> = {}, beforePlugin?: (ctx: Context) => void) {
-    const ctx = new Context()
+    const ctx = installNamespace(new Context())
     hosts.push(ctx)
+    await ctx.plugin(Fs)
+    await ctx.plugin(NodeFs)
     await ctx.plugin(Database)
     await ctx.plugin(SqliteDriver, { path: ':memory:' })
     await ctx.plugin(Permissions, {})
@@ -23,7 +28,8 @@ async function setup(config: Partial<Config> = {}, beforePlugin?: (ctx: Context)
     beforePlugin?.(ctx)
     const parsed = Config.safeParse(config)
     if (!parsed.success) throw parsed.error
-    const fiber = await ctx.plugin(plugin, parsed.data)
+    const fiber = ctx.plugin(plugin, parsed.data)
+    await fiber
     const sent: h[][] = []
     const bot = {
         ctx, platform: 'onebot', selfId: '9000',

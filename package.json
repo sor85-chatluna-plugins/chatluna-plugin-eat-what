@@ -16,7 +16,7 @@
     ".": { "types": "./lib/index.d.ts", "default": "./lib/index.js" },
     "./package.json": "./package.json"
   },
-  "files": ["lib", "assets", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],
+  "files": ["lib", "assets", "README.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],
   "engines": { "node": ">=24.0.0" },
   "scripts": {
     "build": "yakumo build eat-what",
